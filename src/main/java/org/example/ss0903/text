@@ -1,0 +1,20 @@
+Phần 1: Báo cáo phân tích và Thiết kế giải pháp
+1. Xác định công cụ: Cookie hay Session?
+Lựa chọn: Chúng ta phải dùng Cookie.
+
+Lý do không dùng Session: Session được lưu trữ trên bộ nhớ của Server và định danh qua một ID tạm thời. Khi người dùng đóng
+ trình duyệt hoặc hết thời gian timeout (thường là 30 phút), Session sẽ bị hủy. Nó không thể đáp ứng yêu cầu "nhớ thiết lập
+  30 ngày kể cả khi tắt máy".
+
+Lý do chọn Cookie: Cookie là dữ liệu được lưu trữ trực tiếp tại trình duyệt của khách hàng. Nó có thuộc tính Max-Age cho
+ phép chỉ định thời gian tồn tại chính xác (ví dụ: 30 ngày). Trình duyệt sẽ tự động gửi Cookie này kèm theo mọi Request
+  lên Server trong suốt thời gian nó còn hiệu lực.
+
+2. Chống bẫy dữ liệu XSS (Cross-Site Scripting)
+Để ngăn chặn Hacker dùng mã độc JavaScript (như document.cookie) để đánh cắp hoặc sửa đổi cấu hình, chúng ta cần sử dụng
+ cờ HttpOnly.
+
+Khi thuộc tính HttpOnly được bật, trình duyệt sẽ ngăn cản hoàn toàn việc truy cập Cookie này thông qua các đoạn script
+ phía Client.
+
+Chỉ có Server mới có quyền đọc và ghi giá trị của Cookie này thông qua các HTTP Header.

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>RikkeiMall - Dark Mode</title>
+    <style>
+        body.light { background: #ffffff; color: #333; transition: 0.3s; }
+        body.dark { background: #222222; color: #ffffff; transition: 0.3s; }
+        .box { width: 350px; margin: 100px auto; text-align: center; border: 1px solid #ccc; padding: 30px; border-radius: 10px; }
+        button { padding: 10px 15px; cursor: pointer; margin: 5px; }
+    </style>
+</head>
+<body th:class="${currentTheme}">
+<div class="box">
+    <h2>RikkeiMall</h2>
+    <p>Giao diện hiện tại: <b th:text="${currentTheme}"></b></p>
+
+    <form action="change-theme" method="post">
+        <button type="submit" name="theme" value="light">Chế độ Sáng</button>
+        <button type="submit" name="theme" value="dark">Chế độ Tối</button>
+    </form>
+</div>
+
+<script>
+    // Kiểm tra bảo mật HttpOnly
+    console.log("Cookie có thể đọc qua JS: ", document.cookie);
+</script>
+</body>
+</html>
